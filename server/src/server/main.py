@@ -66,6 +66,12 @@ def categorical_values_handle(categorical_columns: list[str]):
     '''
     Listing out categorical columns
     Making simple matplotlib distribution plot for each value with frequency
+
+    ISSUES : 
+        META CONTROLER REQUIRED FOR HANDLING SUCH OPERATIONS
+        With out prior computation about need for distribution plot for given column would make worse in computation,
+        and into presentation, thus we need one meta controller taking care of such decission for distribution plot
+        preparing bins for distribution plot or other ways to explore the categorical dataset
     '''
     print(f"Executing sequence with categorical values: {categorical_columns}")
 
