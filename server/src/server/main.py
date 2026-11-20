@@ -1,5 +1,7 @@
 # MAIN FILE
 
+import sys
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -7,10 +9,9 @@ import matplotlib.pyplot as plt
 RUN = True
 df = pd.DataFrame()
 
-def initiate_df():
+def initiate_df():  # FIX:  Need to make sure we use one reference throughout --> global indexing of variables required
 
     global RUN
-    
     while RUN:
         path = input("Enter path of your dataset :")
         if path == 'quit':
@@ -26,7 +27,7 @@ def initiate_df():
 
 
 # Unified user facing operator
-def interface(prompt:str):
+def interface(prompt:str):  # FIX: What if internal verification functions were working for reinitiating the questions with failed inputs ?
     """
     Asks user for given prompt
     runs the simple loop for missed errors if raised
@@ -39,11 +40,11 @@ def interface(prompt:str):
         # Immidiate program termination
         if response == 'quit':
             print(f"INITIATED TERMINATION")
-            raise ExitProgram
+            sys.exit(0)
 
         return response # simple return about user element
 
-def extract_columns(target_list, df):
+def extract_columns(target_list, df):  # FIX : Need to store into separate data_utils functions listing
     """
     Taking targeted elements listing
     Making simple classification with pandas internal functions
@@ -62,7 +63,7 @@ def extract_columns(target_list, df):
     return numerical_columns, categorical_columns
 
 
-def categorical_values_handle(categorical_columns: list[str]):
+def categorical_values_handle(categorical_columns: list[str]):  # BUG : With no referencees and data frame references this wont work predictible
     '''
     Listing out categorical columns
     Making simple matplotlib distribution plot for each value with frequency
@@ -105,7 +106,7 @@ def categorical_values_handle(categorical_columns: list[str]):
     plt.show()
     
 
-def ignite():
+def ignite():  # FIX: Make changes with sys.exit(0) for exiting the program
     print("VIZION CLI VERSION")
 
     global df
@@ -169,7 +170,4 @@ def ignite():
     print('End of execution')
 
 
-
-# global termination function raised with terminating whole sequence
-class ExitProgram(Exception):
-    pass 
+# BUG  : Main execution file is bloated with all dependency and functions
