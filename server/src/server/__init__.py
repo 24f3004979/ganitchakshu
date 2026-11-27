@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from server!")
+from .core import DataHandle
+
+__all__ = ["DataHandle"]  # listing importing structure through this module call
