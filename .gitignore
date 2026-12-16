@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Packaging and distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local data, models, and generated outputs
+data/
+models/
+logs/
+*.log
+*.png
+*.jpg
+*.svg
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Editors and IDEs
+.vscode/
+.idea/
+.zed/
+*.swp
+*.swo
+*~
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
