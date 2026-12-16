@@ -9,6 +9,8 @@ Fundamental dataset object
 + Internal report generation
 + null reporting
 + internal dataset separation logic
+
+refactoring dataset unit
 """
 
 from pathlib import Path
@@ -18,6 +20,7 @@ from scipy.stats import pearsonr
 
 from core.exceptions import WrongPathPassed
 from core.utils import cardinality_check, section
+from core.log import log
 
 
 class Data:
@@ -48,7 +51,7 @@ class Data:
         self.X = df.drop(columns=target)
 
         # Internal representation of the meta information
-        self._meta = self.__fetch_information()
+        #self._meta = self.__fetch_information()
 
     def meta_information(self):  # tested 
         '''Builds a comprehensive report for dataset
@@ -71,7 +74,7 @@ class Data:
             result=df.isna().sum
         )
 
-    def __fetch_information(self) -> dict[str, list[str]]:  # working
+    def __fetch_information(self) -> dict[str, list[str]]:  # New bug reported with initiation sequence
         """
         Separates clumns with data types
         and builds meta dictionary
@@ -85,10 +88,9 @@ class Data:
         # targeted column from the core dataset
         target_column = df[self.target_name]
 
-        # NAIVE APPROACH FOR DATA TYPE SEPARATION
         for col in columns:
-            dtype = df[col].dtype
             feature_column = df[col]
+            dtype = feature_column.dtype
 
             if dtype == "int64":
                 # Check if cardinality is strictly 1.0

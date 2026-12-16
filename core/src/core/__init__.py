@@ -1,5 +1,7 @@
 from core.data import Data
+from time import sleep
 from core.visual import Visual
+import matplotlib.pyplot as plt
 
 def main() -> None:
 
@@ -14,7 +16,7 @@ def main() -> None:
     ploter = Visual(
         target_frame=data.X
     )
-
-    ploter.freq_show('GameGenre')
-
-    print("Hello from core!")
+    
+    data.meta_information()
+    fig = ploter.freq_show('GameGenre')
+    plt.show()

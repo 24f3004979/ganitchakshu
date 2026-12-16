@@ -24,5 +24,5 @@ class Visual:
             element,
             target_column,
         )
-        plt.show()  # TODO: Handle plots flow 
+        return plt  # TODO: Handle plots flow 
         

@@ -5,28 +5,21 @@ With core foundational visualisation functions working
 '''
 
 import matplotlib.pyplot as plt
-import seaborn as sns
 
-from matplotlib.backends.backend_agg import FigureCanvasAgg
-from matplotlib.figure import Figure
 
-def build_plot(x,y, title:str, x_label, y_label):
-    '''Builds the visualization unit with matplotlib
-    native backend for simple visulization flow
-    Alternative pandas can build plot through its naitve functions,
-    but aggregating others would not be present there :)
+def build_plot(x,y, title:str):
     '''
-
-    fig = Figure(figsize=(6,4), dpi=100)
-    FigureCanvasAgg(fig) # for fig.show() call reference
-
-    ax = fig.add_subplot(111)
-    ax.plot(x, y, marker="o", linestyle="-", color="teal")
+    Builds simple plot with pyplot
+    and returns the final object
+    '''
+    fig, ax = plt.subplots()
+    ax.bar(
+            x,
+            y,
+            )
     ax.set_title(title)
-    ax.set_xlabel(x_label)
-    ax.set_ylabel(y_label)
-
     return fig
+
 
 def freq_plot(
         element,
@@ -50,7 +43,7 @@ def freq_plot(
     bins : requried for numericals default 10 quantile
     plt_arguments : passed for pltter failing respectively
     '''
-    if not(element.dytpe == 'str'):
+    if not(element.dtype == 'str'):
         print("Neumerical route is not yet implemented")
         return None
     arguments = {}
@@ -69,24 +62,11 @@ def freq_plot(
         title_shot = arguments['title']
 
     if not(others):
-        return build_plot(
-            x=targets,
-            y=values,
-            title=title_shot,
-            x_label='Elements',
-            y_label='Count'
-        )
-
+        figure = build_plot(targets, values, 'Frequency Plot')
+        return figure
     # Others aggregation
     targets.append('others')
     values.append(
         frequency_index[pick:].sum() # sum of others
     )
-    return build_plot(
-                x=targets,
-                y=values,
-                title=title_shot,
-                x_label='Elements',
-                y_label='Count'
-            )
-
+    return build_plot(targets, values, 'Frequency plot')
