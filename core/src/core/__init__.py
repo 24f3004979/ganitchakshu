@@ -7,16 +7,15 @@ def main() -> None:
 
 
     data = Data(
-        path='/home/madhav/workstation/Lab/experiment/data/csv/gaming.csv',
-        target='EngagementLevel'
+        path='/home/madhav/workstation/Lab/experiment/data/csv/flights.csv',
+        target='Price'
         )
     
     #data.meta_information()
 
-    ploter = Visual(
-        target_frame=data.X
-    )
-    
-    data.meta_information()
-    fig = ploter.freq_show('GameGenre')
-    plt.show()
+    # ploter = Visual(
+    #     target_frame=data.X
+    # )
+    print(data._meta)
+
+    # plt.show() failing with desktop gussed issue
