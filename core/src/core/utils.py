@@ -6,6 +6,8 @@ facilitating internal conflicts resolution,
 with internal variable checks
 '''
 from rich import print # pritty printing :)
+from core.globals import IMPUTERS
+from core.exceptions import WrongTemplate
 
 def cardinality_check(target_column) -> bool:
     '''Runs simple total unique elements with total data length '''
@@ -22,7 +24,7 @@ def stamp(statement):
         'h1' : 'yellow',
         'p' : 'blue'
     }
-    
+
     print(f'+{'-'*10} [{color_formating['h1']}] {statement} [/{color_formating['h1']}] {'-'*10}+')
 
 def hr():
@@ -38,3 +40,13 @@ def section(title:str, result):
     stamp(title)
     print(result())
     br()
+
+
+def get_impute(imputation_name):
+    '''Fetches imputation instance from the
+    global indexing of imputation units
+    fetches from global indexing for the element
+    '''
+    if imputation_name not in list(IMPUTERS.keys()):
+        raise WrongTemplate
+    return IMPUTERS[imputation_name]() # instantiated unit

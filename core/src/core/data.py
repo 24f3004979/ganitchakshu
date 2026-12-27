@@ -1,7 +1,7 @@
 # DATA
-'''Foundational object to handle dataset,
+"""Foundational object to handle dataset,
 using pandas api inside for building meta information
-about dataset and building the core workflow required for handling dataset'''
+about dataset and building the core workflow required for handling dataset"""
 
 # dataset
 """
@@ -15,13 +15,15 @@ refactoring dataset unit
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr
-import numpy as np
+from sklearn.impute import SimpleImputer
 
 from core.exceptions import WrongPathPassed
-from core.utils import cardinality_check, section
 from core.log import log
+from core.utils import cardinality_check, section, get_impute
+from sklearn.compose import ColumnTransformer
 
 
 class Data:
@@ -47,7 +49,7 @@ class Data:
 
         # Internal initiation for feature and target
         df = pd.read_csv(path)
-        
+
         self.y = df[target]
         self.X = df.drop(columns=target)
 
@@ -56,38 +58,34 @@ class Data:
         # BUG : WIth fetch information while using different dataset
         self._meta = self.__fetch_information()
 
-    def meta_information(self):  # tested 
-        '''Builds a comprehensive report for dataset
+    def meta_information(self):  # tested
+        """Builds a comprehensive report for dataset
         + Using pandas comprehensive dataset reporting
-        + some foundational statistics formating'''
+        + some foundational statistics formating"""
         df = pd.read_csv(self.path)
 
-        section(
-            title='Head inspection',
-            result=df.head
-        )
+        section(title="Head inspection", result=df.head)
 
-        section(
-            title='Data Information',
-            result=df.info
-        )
+        section(title="Data Information", result=df.info)
 
-        section(
-            title='Null inspection',
-            result=df.isna().sum
-        )
+        section(title="Null inspection", result=df.isna().sum)
 
-    def __fetch_information(self) -> dict[str, list[str]]:  # New bug reported with initiation sequence
+    def __fetch_information(
+        self,
+    ) -> dict[str, list[str]]:  # New bug reported with initiation sequence
         """
         Separates clumns with data types
         and builds meta dictionary
+
+        [*] Needs iteration for improving its sequences
+        bug have to be isolated
         """
         categoricals = []
         numericals = []
         identifier = []
 
         df = pd.read_csv(self.path)
-        
+
         # Ignoring nulls for this run
         df = df.dropna()
 
@@ -98,7 +96,7 @@ class Data:
         for col in columns:
             feature_column = df[col]
             dtype = feature_column.dtype
-            
+
             print(f"Feature column check {feature_column}")
 
             if dtype == "int64":
@@ -109,8 +107,6 @@ class Data:
                 # Pearson correlation check validation logic
                 if card_check:
                     # BREAK POINT : place where everything breaks down for this perticular pipeline
-                    print(f"Before failiour starts")
-                    # converting feature column into numpy matrix
                     feature_column = np.array(feature_column)
                     print(feature_column, target_column)
                     r, p_value = pearsonr(feature_column, target_column)
@@ -139,3 +135,53 @@ class Data:
             "numerical": numericals,
             "identifier": identifier,
         }
+
+    def build_impute_pipeline(self, template:dict[str, list[str]] | None=None):
+        '''
+        Builds imputation pipeline
+        template = {
+            'operation' : ['f1', 'f2' ...]
+        }
+        Builds pipeline with this pathway
+        Add each of the transformation into one shot
+        '''
+        pipe = []
+
+        if template:
+            for opr in template:
+                instance = get_impute(opr)
+                target = template[opr]
+                element = (opr, instance, target)
+                pipe.append(element)
+        # usual pathway
+        '''
+        No internal logic of not choosing anything
+        we are targeting numericals with median
+        and categorical with most frequent
+        '''
+        # Numerical imputation element
+        numerical_targets = self._meta['numerical']
+        num_elem = (
+            'num-median',
+            SimpleImputer(
+                strategy='median'
+            ),
+            numerical_targets
+        )
+        cat_targets = self._meta['categorical']
+        cat_elem = (
+            'cat-mf',
+            SimpleImputer(
+                strategy='most_frequent'
+            ),
+            cat_targets
+        )
+
+        # Numerical and categorical imputation pipeline
+        pipe.append(num_elem)
+        pipe.append(cat_elem)
+
+        return ColumnTransformer(
+            pipe,
+            remainder='passthrough'
+        )
