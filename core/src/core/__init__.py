@@ -1,21 +1,15 @@
-from core.data import Data
-from time import sleep
-from core.visual import Visual
 import matplotlib.pyplot as plt
+
+from core.data import Data
+from core.visual import Visual
+
 
 def main() -> None:
 
-
     data = Data(
-        path='/home/madhav/workstation/Lab/experiment/data/csv/flights.csv',
-        target='Price'
-        )
-    
-    #data.meta_information()
-
-    # ploter = Visual(
-    #     target_frame=data.X
-    # )
+        path="/home/madhav/workstation/Lab/experiment/data/csv/gaming.csv",
+        target="EngagementLevel",
+    )
+    pipe = data.build_impute_pipeline()
     print(data._meta)
-
-    # plt.show() failing with desktop gussed issue
+    print(pipe)

@@ -18,13 +18,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr
+from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import LabelEncoder
 
 from core.exceptions import WrongPathPassed
 from core.log import log
-from core.utils import cardinality_check, section, get_impute
-from sklearn.compose import ColumnTransformer
+from core.utils import cardinality_check, get_impute, section
 
 
 class Data:
@@ -66,9 +66,7 @@ class Data:
         df = pd.read_csv(self.path)
 
         section(title="Head inspection", result=df.head)
-
         section(title="Data Information", result=df.info)
-
         section(title="Null inspection", result=df.isna().sum)
 
     def __fetch_information(
@@ -92,14 +90,11 @@ class Data:
 
         # targeted column from the core dataset
         le = LabelEncoder()
-        target_column = le.fit_transform(df[self.target_name])  # requires numerical element
+        target_column = le.fit_transform(
+            df[self.target_name]
+        )  # requires numerical element
 
-        # Still these satements needs check
-        # rerunning would take down with crash
-        df.drop(
-            columns=[self.target_name],
-            inplace=True
-        )
+        df.drop(columns=[self.target_name], inplace=True)
         columns = list(df.columns)
 
         for col in columns:
@@ -137,7 +132,7 @@ class Data:
                 categoricals.append(col)
 
         # Final inspection of information fetch
-        print(f"categorical : {categoricals}, with numerical : {numericals}")
+        log.info(f"CATEGORICAL : {categoricals}, NUMERICAL : {numericals}")
 
         return {
             "categorical": categoricals,
@@ -145,8 +140,8 @@ class Data:
             "identifier": identifier,
         }
 
-    def build_impute_pipeline(self, template:dict[str, list[str]] | None=None):
-        '''
+    def build_impute_pipeline(self, template: dict[str, list[str]] | None = None):
+        """
         Builds imputation pipeline
         template = {
             'operation' : ['f1', 'f2' ...]
@@ -157,7 +152,7 @@ class Data:
         We can simply expand the template based part,
         but for the automated part we need some logic
         for internall decission about using certain imputer
-        '''
+        """
         pipe = []
 
         if template:
@@ -167,34 +162,23 @@ class Data:
                 element = (opr, instance, target)
                 pipe.append(element)
         # usual pathway
-        '''
+        """
         No internal logic of not choosing anything
         we are targeting numericals with median
         and categorical with most frequent
-        '''
+        """
         # Numerical imputation element
-        numerical_targets = self._meta['numerical']
-        num_elem = (
-            'num-median',
-            SimpleImputer(
-                strategy='median'
-            ),
-            numerical_targets
-        )
-        cat_targets = self._meta['categorical']
-        cat_elem = (
-            'cat-mf',
-            SimpleImputer(
-                strategy='most_frequent'
-            ),
-            cat_targets
-        )
+        numerical_targets = self._meta["numerical"]
+        num_elem = ("num-median", SimpleImputer(strategy="median"), numerical_targets)
+        cat_targets = self._meta["categorical"]
+        cat_elem = ("cat-mf", SimpleImputer(strategy="most_frequent"), cat_targets)
 
         # Numerical and categorical imputation pipeline
         pipe.append(num_elem)
         pipe.append(cat_elem)
 
-        return ColumnTransformer(
-            pipe,
-            remainder='passthrough'
+        log.info(
+            f'Final pipeline build inspection : {pipe}'
         )
+
+        return ColumnTransformer(pipe, remainder="passthrough")
