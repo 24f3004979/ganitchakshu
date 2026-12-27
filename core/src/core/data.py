@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr
 from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import LabelEncoder
 
 from core.exceptions import WrongPathPassed
 from core.log import log
@@ -89,9 +90,17 @@ class Data:
         # Ignoring nulls for this run
         df = df.dropna()
 
-        columns = list(df.columns)
         # targeted column from the core dataset
-        target_column = df[self.target_name]
+        le = LabelEncoder()
+        target_column = le.fit_transform(df[self.target_name])  # requires numerical element
+
+        # Still these satements needs check
+        # rerunning would take down with crash
+        df.drop(
+            columns=[self.target_name],
+            inplace=True
+        )
+        columns = list(df.columns)
 
         for col in columns:
             feature_column = df[col]
@@ -144,6 +153,10 @@ class Data:
         }
         Builds pipeline with this pathway
         Add each of the transformation into one shot
+
+        We can simply expand the template based part,
+        but for the automated part we need some logic
+        for internall decission about using certain imputer
         '''
         pipe = []
 
