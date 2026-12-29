@@ -29,7 +29,9 @@ class Visual:
             log.info("Terminating visualization fall")
             raise ValueError(f"Wrong values passed: {target_column}")
 
-    def freq_show(self, target_column, bins=10, pick=5, others=False, plt_arguments=None):
+    def freq_show(
+        self, target_column, bins=10, pick=5, others=False, plt_arguments=None
+    ):
         """Frequency distribution / binning overview for a column."""
         self._require_column(target_column)
         return freq_plot(

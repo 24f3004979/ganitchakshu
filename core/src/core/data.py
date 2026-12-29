@@ -177,8 +177,6 @@ class Data:
         pipe.append(num_elem)
         pipe.append(cat_elem)
 
-        log.info(
-            f'Final pipeline build inspection : {pipe}'
-        )
+        log.info(f"Final pipeline build inspection : {pipe}")
 
         return ColumnTransformer(pipe, remainder="passthrough")
