@@ -22,9 +22,9 @@ from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import LabelEncoder
 
-from core.exceptions import WrongPathPassed
-from core.log import log
-from core.utils import cardinality_check, get_impute, section
+from ganitchakshu.exceptions import WrongPathPassed
+from ganitchakshu.log import log
+from ganitchakshu.utils import cardinality_check, get_impute, section
 
 
 class Data:

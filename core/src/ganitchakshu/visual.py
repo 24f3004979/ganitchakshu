@@ -1,8 +1,8 @@
 # VISUALISATION UNIT
 from copy import deepcopy
 
-from core.log import log
-from core.visualisation_utils import (
+from ganitchakshu.log import log
+from ganitchakshu.visualisation_utils import (
     correlation_view,
     freq_plot,
     relation_plot,

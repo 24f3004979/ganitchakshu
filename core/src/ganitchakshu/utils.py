@@ -6,8 +6,8 @@ facilitating internal conflicts resolution,
 with internal variable checks
 '''
 from rich import print # pritty printing :)
-from core.globals import IMPUTERS
-from core.exceptions import WrongTemplate
+from ganitchakshu.globals import IMPUTERS
+from ganitchakshu.exceptions import WrongTemplate
 
 def cardinality_check(target_column) -> bool:
     '''Runs simple total unique elements with total data length '''

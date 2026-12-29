@@ -1,14 +1,14 @@
 # Ganit-Chakshu
-A usefull, data handle and exploration tool
+A simple tool for handling dataset, with foundational visualization flow
 
-## Features
-+ Data cleaning
-+ exploration
-+ Visualization
+Publish date : 29-12-2026
 
-## Approach
-Build a core meta-data handler helper,
-for handling dataset, cleaning dataset and its foundational exploration with mathematical and statistical vision,
-taking down simle insights to plot into the visualization reporting of the dataset.
+**Install via pip**
+```python
+pip install ganitchakshu
+```
 
-
+**Install via uv**
+```python
+uv add ganitchakshu
+```

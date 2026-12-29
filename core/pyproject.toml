@@ -1,7 +1,8 @@
 [project]
-name = "core"
-version = "0.1.0"
-description = "Add your description here"
+name = "ganitchakshu"
+version = "0.0.1"
+licence = "MIT"
+description = "Simple tool for data handle taking sklearn pandas and plot into one view"
 readme = "README.md"
 authors = [
     { name = "Madhav Rimal", email = "madhavprapanna@gmail.com" }
@@ -18,7 +19,7 @@ dependencies = [
 ]
 
 [project.scripts]
-core = "core:main"
+core = "ganitchakshu:main"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
@@ -28,3 +29,7 @@ build-backend = "uv_build"
 venvPath = "."
 venv = ".venv"
 
+
+[project.urls]
+Homepage = 'https://github.com/24f3004979/ganitchakshu'
+Issues = "https://github.com/24f3004979/ganitchakshu/issues"
